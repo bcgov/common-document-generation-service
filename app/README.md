@@ -106,6 +106,12 @@ For more dedicated deployments of CDOGS in a Docker environment, make sure to co
 
 This section assumes you have a recent version of Node.js (16.x or higher) and LibreOffice™ (6.3.4.x or higher) installed. Make sure to have an understanding of what environment variables are passed into the application before proceeding.
 
+#### LibreOffice on macOS
+
+Carbone cannot launch LibreOffice v25.2.4.2+ on macOS, due to [launch constraints](https://carbone.io/documentation/developer/on-premise-installation/install-on-macos.html#install-libreoffice) that prevent it from using LibreOffice's embedded Python.
+
+Yon must install LibreOffice **version 25.2.4.1 or older**. Older versions are available from the [LibreOffice archive](https://downloadarchive.documentfoundation.org/libreoffice/old/),
+
 #### Configuration
 
 Configuration management is done using the [config](https://www.npmjs.com/package/config) library. There are two ways to configure:
