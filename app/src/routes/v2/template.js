@@ -36,10 +36,10 @@ templateRouter.post('/', upload, async (req, res) => {
 templateRouter.post('/render', middleware.validateTemplate, async (req, res) => {
   log.verbose('Template upload and render');
 
-  let template = {};
+  let template;
   try {
     template = { ...req.body.template };
-    if (!template || !template.content) throw Error('Template content not provided.');
+    if (!template.content) throw Error('Template content not provided.');
     if (!template.fileType) throw Error('Template file type not provided.');
     if (!template.encodingType) throw Error('Template encoding type not provided.');
   } catch (e) {

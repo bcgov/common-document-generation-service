@@ -69,7 +69,7 @@ const carboneCopyApi = {
 
   renderTemplate: async (template, req, res) => {
     let data = req.body.data;
-    let options = {};
+    let options;
     let formatters = {};
 
     try {

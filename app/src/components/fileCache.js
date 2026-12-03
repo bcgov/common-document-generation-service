@@ -3,7 +3,6 @@ const crypto = require('crypto');
 const fs = require('fs-extra');
 const os = require('os');
 const path = require('path');
-const { v4: uuidv4 } = require('uuid');
 const log = require('./log')(module.filename);
 
 class FileCache {
@@ -18,7 +17,7 @@ class FileCache {
       fs.ensureDirSync(this._cachePath);
     } catch (e) {
       log.error(`Could not access cache directory '${this._cachePath}'.`, { function: 'FileCache constructor', directory: this._cachePath });
-      throw new Error(`Could not access cache directory '${this._cachePath}'.`);
+      throw new Error(`Could not access cache directory '${this._cachePath}'.`, { cause: e } );
     }
 
     // Private helper functions
@@ -37,7 +36,7 @@ class FileCache {
       });
     };
     this._getHashPath = hash => `${this._cachePath}${path.sep}${hash}`;
-    this._getTempFilePath = () => `${this._cachePath}${path.sep}${uuidv4()}`;
+    this._getTempFilePath = () => `${this._cachePath}${path.sep}${crypto.randomUUID()}`;
   }
 
   find(hash) {
@@ -182,7 +181,7 @@ class FileCache {
 
     // move temp file to file cache
     let destFilename = path.format({
-      name: uuidv4(),
+      name: crypto.randomUUID(),
       ext: fileType.replace(/\./g, '')
     });
     result = await this.move(tmpFile, destFilename, options);
