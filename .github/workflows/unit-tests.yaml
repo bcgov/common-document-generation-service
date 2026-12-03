@@ -9,6 +9,10 @@ jobs:
   test-app:
     name: Unit Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write    
     defaults:
       run:
         working-directory: app
@@ -73,6 +77,8 @@ jobs:
   test-coverage:
     name: Publish to Code Climate
     needs: test-app
+    permissions:
+      contents: read    
     if: needs.test-app.outputs.HAS_CC_SECRETS == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10

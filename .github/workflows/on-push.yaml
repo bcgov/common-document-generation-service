@@ -20,6 +20,9 @@ jobs:
   build:
     name: Build & Push
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write    
     timeout-minutes: 10
     steps:
       - name: Checkout
