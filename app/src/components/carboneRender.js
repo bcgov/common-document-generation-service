@@ -1,8 +1,8 @@
 const carbone = require('carbone');
 const config = require('config');
+const crypto = require('crypto');
 const fs = require('fs-extra');
 const path = require('path');
-const { v4: uuidv4 } = require('uuid');
 
 const log = require('./log')(module.filename);
 const utils = require('./utils');
@@ -77,7 +77,7 @@ async function render(template, data = {}, options = {}, formatters = {}) {
   }
   if (!options.reportName || !options.reportName.trim().length) {
     // no report name, set to UUID
-    options.reportName = `${uuidv4()}.${options.convertTo}`;
+    options.reportName = `${crypto.randomUUID()}.${options.convertTo}`;
   }
 
   // ensure the reportName has the same extension as the convertTo...

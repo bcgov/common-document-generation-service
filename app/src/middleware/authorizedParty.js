@@ -1,4 +1,4 @@
-const atob = require('atob');
+const jwt = require('jsonwebtoken');
 const Problem = require('api-problem');
 
 /** Authorized Party Middleware
@@ -11,16 +11,8 @@ const Problem = require('api-problem');
  */
 
 const authorizedParty = async (req, res, next) => {
-  try {
-    const token = req.headers.authorization.split(' ')[1];
-    const base64Url = token.split('.')[1];
-    const base64 = base64Url.replace('-', '+').replace('_', '/');
-    const jwt = atob.atob(base64);
-    const jsonWebToken = JSON.parse(jwt);
-    req.authorizedParty = jsonWebToken.azp;
-  } catch (err) {
-    req.authorizedParty = undefined;
-  }
+  const token = (req.get('authorization') || '').slice(7);
+  req.authorizedParty = jwt.decode(token)?.azp;
   next();
 };
 

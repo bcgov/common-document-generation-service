@@ -1,7 +1,7 @@
 const config = require('config');
+const crypto = require('crypto');
 const { existsSync, readFileSync } = require('fs');
 const { join } = require('path');
-const { v4: uuidv4 } = require('uuid');
 
 const log = require('./log')(module.filename);
 
@@ -36,7 +36,7 @@ module.exports = {
    */
   determineOutputReportName: template => {
     const extension = template.outputFileType ? template.outputFileType : template.contentFileType;
-    const name = template.outputFileName ? template.outputFileName : uuidv4();
+    const name = template.outputFileName ? template.outputFileName : crypto.randomUUID();
     return `${name}.${extension}`;
   },
 
