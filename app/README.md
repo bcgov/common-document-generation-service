@@ -104,7 +104,7 @@ For more dedicated deployments of CDOGS in a Docker environment, make sure to co
 
 ### Local Machine
 
-This section assumes you have a recent version of Node.js (16.x or higher) and LibreOffice™ (6.3.4.x or higher) installed. Make sure to have an understanding of what environment variables are passed into the application before proceeding.
+This section assumes you have a recent version of Node.js (24.9 or higher) and LibreOffice™ (6.3.4.x or higher) installed. Make sure to have an understanding of what environment variables are passed into the application before proceeding.
 
 #### LibreOffice on macOS
 
