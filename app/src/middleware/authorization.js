@@ -46,7 +46,7 @@ module.exports = {
         else {
           // Return HTTP 401 only for JWT errors; the rest should be HTTP 500
           if (!config.has('keycloak.publicKey')) {
-            throw new Error('OIDC environment variable KC_PUBLICKEY or keycloak.publicKey must be defined');
+            throw new Error('OIDC environment variable KC_PUBLICKEY or keycloak.publicKey must be defined', { cause: err });
           } else {
             throw(err);
           }
