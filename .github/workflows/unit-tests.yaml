@@ -27,17 +27,17 @@ jobs:
           - '26.x'
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Check CodeClimate Secrets
         id: check-secrets
         run: |
           echo "HAS_CC_SECRETS=${{ secrets.CC_TEST_REPORTER_ID != '' }}" >> $GITHUB_OUTPUT
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
       - name: Cache node modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: cache-app
         env:
           cache-name: cache-node-modules
@@ -57,7 +57,7 @@ jobs:
           CI: true
       - name: Save Coverage Results
         if: matrix.node-version == '26.x'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-app
           path: ${{ github.workspace }}/app/coverage
@@ -73,24 +73,25 @@ jobs:
           threshold_alert: 50
           threshold_warning: 80
 
-  test-coverage:
-    name: Publish to Code Climate
-    needs: test-app
-    permissions:
-      contents: read    
-    if: needs.test-app.outputs.HAS_CC_SECRETS == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-      - name: Restore Coverage Results
-        uses: actions/download-artifact@v4
-      - name: Publish code coverage
-        uses: paambaati/codeclimate-action@v5
-        env:
-          CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
-        with:
-          coverageLocations: |
-            ${{ github.workspace }}/**/lcov.info:lcov
-          prefix: ${{ github.workplace }}
+  # TODO: replace with Qlty as Code Climate has shut down their API: https://docs.qlty.sh/migration/coverage
+  # test-coverage:
+  #   name: Publish to Code Climate
+  #   needs: test-app
+  #   permissions:
+  #     contents: read    
+  #   if: needs.test-app.outputs.HAS_CC_SECRETS == 'true'
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 10
+  #   steps:
+  #     - name: Checkout Repository
+  #       uses: actions/checkout@v7
+  #     - name: Restore Coverage Results
+  #       uses: actions/download-artifact@v8
+  #     - name: Publish code coverage
+  #       uses: paambaati/codeclimate-action@v9
+  #       env:
+  #         CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
+  #       with:
+  #         coverageLocations: |
+  #           ${{ github.workspace }}/**/lcov.info:lcov
+  #         prefix: ${{ github.workplace }}
