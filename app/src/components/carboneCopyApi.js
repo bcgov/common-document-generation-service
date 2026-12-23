@@ -1,7 +1,6 @@
 const mime = require('mime-types');
 const path = require('path');
 const Problem = require('api-problem');
-const telejson = require('telejson');
 
 const log = require('./log')(module.filename);
 const carboneRender = require('./carboneRender');
@@ -70,7 +69,6 @@ const carboneCopyApi = {
   renderTemplate: async (template, req, res) => {
     let data = req.body.data;
     let options;
-    let formatters = {};
 
     try {
       options = req.body.options;
@@ -97,22 +95,7 @@ const carboneCopyApi = {
       }
     }
 
-    if (req.body.formatters) {
-      log.warn('Custom formatters provided', {
-        function: 'renderTemplate',
-        azp: req.authorizedParty,
-        formatters: req.body.formatters
-      });
-    }
-
-    try {
-      formatters = telejson.parse(req.body.formatters);
-      // TODO: Consider adding warning message to log
-      // eslint-disable-next-line no-empty
-    } catch (e) {
-    }
-
-    const output = await carboneRender.render(template.path, data, options, formatters);
+    const output = await carboneRender.render(template.path, data, options);
     if (output.success) {
       res.setHeader('Content-Disposition', `attachment; filename=${output.reportName}`);
       res.setHeader('Content-Transfer-Encoding', 'binary');
