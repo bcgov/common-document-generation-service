@@ -56,7 +56,7 @@ Please note that this project is released with a [Contributor Code of Conduct](C
 ## License
 
 ```txt
-Copyright 2019 Province of British Columbia
+Copyright 2026 Province of British Columbia
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

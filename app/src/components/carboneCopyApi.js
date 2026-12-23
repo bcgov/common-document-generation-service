@@ -97,6 +97,14 @@ const carboneCopyApi = {
       }
     }
 
+    if (req.body.formatters) {
+      log.warn('Custom formatters provided', {
+        function: 'renderTemplate',
+        azp: req.authorizedParty,
+        formatters: req.body.formatters
+      });
+    }
+
     try {
       formatters = telejson.parse(req.body.formatters);
       // TODO: Consider adding warning message to log
