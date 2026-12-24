@@ -43,7 +43,6 @@
     "jsonwebtoken": "^9.0.3",
     "mime-types": "^3.0.2",
     "multer": "^2.5.0",
-    "telejson": "^7.2.0",
     "tmp": "^0.2.7",
     "validator": "^13.15.35",
     "winston": "^3.19.0",

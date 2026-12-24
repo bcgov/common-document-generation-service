@@ -1,4 +1,15 @@
-const { customValidators } = require('../../../../src/components/validation');
+const { customValidators, modelValidation } = require('../../../../src/components/validation');
+
+describe('modelValidation.carbone', () => {
+  it.each([
+    ['a telejson function string', '{"f":"_function_f|function(){ return process.exit(1); }"}'],
+    ['an invalid json string', '{not json'],
+    ['a non-string', 123],
+    ['no formatters are provided', undefined]
+  ])('should ignore formatters given %s', (_desc, formatters) => {
+    expect(modelValidation.carbone({ data: { x: 1 }, formatters })).toEqual([]);
+  });
+});
 
 // TODO: Refactor this to point to modelValidation contents
 describe.skip('customValidators.docGen', () => {

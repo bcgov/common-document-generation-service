@@ -33,7 +33,7 @@ templateRouter.post('/', upload, async (req, res) => {
 /**
  * Render a document from a template provided in JSON body
  */
-templateRouter.post('/render', middleware.validateTemplate, async (req, res) => {
+templateRouter.post('/render', middleware.logFormatters, middleware.validateTemplate, async (req, res) => {
   log.verbose('Template upload and render');
 
   let template;
@@ -60,7 +60,7 @@ templateRouter.post('/render', middleware.validateTemplate, async (req, res) => 
 /**
  * Render a document from a cached template
  */
-templateRouter.post('/:uid/render', middleware.validateCarbone, async (req, res) => {
+templateRouter.post('/:uid/render', middleware.logFormatters, middleware.validateCarbone, async (req, res) => {
   const hash = req.params.uid;
   log.verbose('Template render', { hash: hash });
   return await findAndRender(hash, req, res);

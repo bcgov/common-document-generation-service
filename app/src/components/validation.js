@@ -2,7 +2,6 @@ const bytes = require('bytes');
 const config = require('config');
 const fs = require('fs');
 const Problem = require('api-problem');
-const telejson = require('telejson');
 const tmp = require('tmp');
 const validator = require('validator');
 const log = require('./log')(module.filename);
@@ -25,13 +24,8 @@ const models = {
       return true;
     },
 
-    /** @function formatters is optional, but must be an string */
-    formatters: value => {
-      if (value) {
-        return validatorUtils.isNonEmptyString(value);
-      }
-      return true;
-    },
+    /** @function formatters are ignored, but kept here for backward compatibility. */
+    formatters: () => true,
 
     /** @function convertTo is optional, but must be a string and valid file type */
     convertTo: value => {
@@ -143,14 +137,7 @@ const modelValidation = {
       errors.push({value: obj.formatters, message: 'Invalid value `formatters`.'});
     } else {
       if (obj.formatters) {
-        try {
-          telejson.parse(obj.formatters, {allowFunction: true});
-        } catch (e) {
-          errors.push({
-            value: obj.formatters,
-            message: 'Formatters could not be parsed into formatters object. See \'https://www.npmjs.com/package/telejson\'.'
-          });
-        }
+        // We no longer handle custom formatters, so if they're provided just silently drop them
       }
     }
     return errors;
@@ -247,6 +234,18 @@ const middleware = {
         detail: 'Validation failed',
         errors: errors
       }).send(res);
+    }
+    next();
+  },
+
+  /** Logs custom formatters if provided. Must run before validation middleware so that failed requests still get logged. */
+  logFormatters(req, _res, next) {
+    if (req.body && req.body.formatters) {
+      log.warn('Custom formatters provided', {
+        function: 'logFormatters',
+        azp: req.authorizedParty,
+        formatters: req.body.formatters
+      });
     }
     next();
   },
